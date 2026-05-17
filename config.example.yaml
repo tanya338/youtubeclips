@@ -1,0 +1,49 @@
+# Copy this to config.yaml and edit.
+
+youtube:
+  # Either give a channel/playlist URL, or list specific episode URLs.
+  channel_or_playlist_url: "https://www.youtube.com/@yourpodcast/videos"
+  urls: []
+  # yt-dlp format selector. 1080p ceiling keeps download size sane.
+  download_format: "bestvideo[height<=1080]+bestaudio/best"
+
+transcription:
+  model: "large-v3"      # tiny | base | small | medium | large-v3
+  device: "auto"          # auto | cpu | cuda | mps
+  compute_type: "auto"    # auto | int8 | float16 | float32
+  language: "en"
+
+clip_selection:
+  anthropic_model: "claude-sonnet-4-6"
+  clips_per_episode: 8
+  min_clip_seconds: 25
+  max_clip_seconds: 55     # leave 5s of headroom under the 60s Shorts limit
+
+  # The single biggest lever for quality. Edit to match the show's voice
+  # and what's worked on Shorts in the past.
+  rubric: |
+    Pick moments that are:
+      - Self-contained: a viewer with zero context can follow what's being said.
+      - Have a strong hook in the first ~3 seconds (a question, a bold claim,
+        an unusual word, a confession).
+      - End on a payoff: a punchline, a "huh, didn't know that", a strong opinion.
+      - Quotable, surprising, controversial, emotionally charged, or counter-intuitive.
+
+    Avoid:
+      - Ad reads, intros, outros, "subscribe" beats.
+      - Pure setup that pays off later — the payoff must be inside the clip.
+      - Inside jokes that require prior episodes.
+      - Long quiet moments or "uhh, anyway" filler.
+
+export:
+  output_dir: "./clips"
+
+youtube_upload:
+  # Download client_secrets.json from Google Cloud Console
+  # (APIs & Services -> Credentials -> OAuth client ID -> Desktop app).
+  client_secrets: "./client_secrets.json"
+  token_file: "./.yt_token.json"            # auto-created on first run
+  vertical_dir: "./clips/vertical"          # where you save CapCut exports
+  upload_log: "./clips/.uploaded.txt"       # tracks what's already shipped
+  privacy: "unlisted"                        # unlisted | private | public
+  tags: "podcast, shorts, clips"
